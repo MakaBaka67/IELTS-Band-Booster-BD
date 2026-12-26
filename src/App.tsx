@@ -13,6 +13,7 @@ import { useWeaknessTracker } from './hooks/useWeaknessTracker';
 import { useAuth } from './context/AuthContext';
 import { DailyLoginDropModal } from './components/DailyLoginDropModal';
 import { BandToolkit } from './components/BandToolkit';
+import { SprintGuide } from './components/SprintGuide';
 import { Target, CheckCircle2, ShieldAlert, Sparkles, ArrowRight } from 'lucide-react';
 
 const LOCAL_STORAGE_KEY_PROFILE = 'ielts_prepmaster_profile_v1';
@@ -22,7 +23,7 @@ const LOCAL_STORAGE_KEY_DAILY_DROP = 'ielts_prepmaster_daily_drop_claimed_v1';
 export default function App() {
   const { user, syncCurrentDataToCloud, fetchCloudUserData } = useAuth();
   const { getTopWeaknessesForStudyPlan, getCalibratedModuleWeights } = useWeaknessTracker();
-  const [activeTab, setActiveTab] = useState<'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit'>('today');
+  const [activeTab, setActiveTab] = useState<'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit' | 'sprint'>('today');
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [plan, setPlan] = useState<StudyPlan | null>(null);
   const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(false);
@@ -145,6 +146,8 @@ export default function App() {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === 'toolkit' ? (
           <BandToolkit profile={profile} />
+        ) : activeTab === 'sprint' ? (
+          <SprintGuide />
         ) : loadingPlan ? (
           <div className="py-24 text-center space-y-4 max-w-md mx-auto">
             <div className="w-12 h-12 border-3 border-teal-600 border-t-transparent rounded-full animate-spin mx-auto" />
@@ -212,11 +215,11 @@ export default function App() {
               <div className="text-xs font-mono font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-wider flex items-center justify-center gap-2">
                 <span>Academic & General Training</span>
                 <span aria-hidden="true">·</span>
-                <span>Surgical Weakness Calibration</span>
+                <span>Built around your weakest skill</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight font-serif max-w-2xl mx-auto leading-tight">
-                Study Less, Score Higher With Surgical IELTS Planning
+                Study Smarter and Reach Your Target Band
               </h1>
 
               <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 max-w-xl mx-auto leading-relaxed">
@@ -260,6 +263,12 @@ export default function App() {
                 className="w-full sm:w-auto px-8 py-3.5 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer"
               >
                 Plan my IELTS sprint (free, offline)
+              </button>
+              <button
+                onClick={() => setActiveTab('sprint')}
+                className="w-full sm:w-auto px-8 py-3.5 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer"
+              >
+                Read the Sprint Guide
               </button>
             </div>
           </div>

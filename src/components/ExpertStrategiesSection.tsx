@@ -25,7 +25,7 @@ export const ExpertStrategiesSection: React.FC = () => {
           <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium mb-1">
             <span>Examiner Playbook</span>
             <span aria-hidden="true">·</span>
-            <span>99% Proven Tactics</span>
+            <span>Tactics based on official advice</span>
             <span aria-hidden="true">·</span>
             <span>Band 7.5 to 9.0 Standard</span>
           </div>
@@ -40,7 +40,7 @@ export const ExpertStrategiesSection: React.FC = () => {
         {/* Confidence Badge */}
         <div className="flex items-center gap-2 bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">
           <span>🎯</span>
-          <span>Guaranteed High-Yield Focus</span>
+          <span>High-yield focus</span>
         </div>
       </div>
 
@@ -127,14 +127,14 @@ export const ExpertStrategiesSection: React.FC = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="p-3.5 bg-rose-50/80 dark:bg-slate-800 border border-rose-200 dark:border-rose-900/60 rounded-lg text-slate-900 dark:text-slate-100 leading-relaxed shadow-2xs">
                       <strong className="block text-rose-900 dark:text-rose-300 font-bold mb-1 flex items-center gap-1">
-                        <span>❌</span> The Trap (What 90% of students do wrong):
+                        <span>❌</span> The trap (a very common mistake):
                       </strong>
                       <span className="text-slate-800 dark:text-slate-200">{strat.commonTrap}</span>
                     </div>
 
                     <div className="p-3.5 bg-emerald-50/80 dark:bg-slate-800 border border-emerald-200 dark:border-emerald-900/60 rounded-lg text-slate-900 dark:text-slate-100 leading-relaxed shadow-2xs">
                       <strong className="block text-emerald-900 dark:text-emerald-300 font-bold mb-1 flex items-center gap-1">
-                        <span>✓</span> The 99% Solution (What gets you Band 7.5+):
+                        <span>✓</span> The fix (what band 7+ answers do):
                       </strong>
                       <div className="whitespace-pre-line text-slate-800 dark:text-slate-200">{strat.solution99}</div>
                     </div>

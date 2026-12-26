@@ -359,7 +359,7 @@ export function ruleBasedWeaknessAnalysis() {
       trapName: 'Lack of Specific Real-World Evidence & Repetitive Linkers',
       severity: 'critical' as const,
       estimatedBandPenalty: '-1.0 Band in Task Response & CC',
-      surgicalFix: 'Replace generalized claims ("everyone knows this is good") with 1 concrete study/statistic and substitute "Firstly/Secondly" with referential subordination ("This trend is underscored by...", "Consequently").'
+      surgicalFix: 'Replace generalized claims ("everyone knows this is good") with one specific, believable example (never an invented statistic) and substitute "Firstly/Secondly" with referential subordination ("This trend is underscored by...", "Consequently").'
     },
     {
       module: 'Reading',
@@ -373,7 +373,7 @@ export function ruleBasedWeaknessAnalysis() {
       trapName: 'Audio Distractor Traps & Plural "S" Omission',
       severity: 'moderate' as const,
       estimatedBandPenalty: '-0.5 Band in Listening',
-      surgicalFix: 'Always anticipate the speaker self-correcting 2 seconds after the initial utterance. Inspect the sentence syntax before audio plays to confirm if the missing noun requires plural "s".'
+      surgicalFix: 'Expect speakers to correct themselves, and wait for the final answer before writing. Inspect the sentence syntax before audio plays to confirm if the missing noun requires plural "s".'
     },
     {
       module: 'Speaking',
