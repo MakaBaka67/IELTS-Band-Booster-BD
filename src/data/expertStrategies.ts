@@ -47,7 +47,7 @@ export const EXPERT_STRATEGIES: ExpertStrategy[] = [
     id: 'strat-r2',
     module: 'Reading',
     title: 'The 17-20-23 Pacing Rule (Stop Running Out of Time on Passage 3)',
-    examinerSecret: 'The three passages usually get harder as the test goes on, and Passage 3 often includes the writer's views and arguments. Splitting the hour evenly often leaves too little time for Passage 3.',
+    examinerSecret: 'The three passages usually get harder as the test goes on, and Passage 3 often includes the writer\'s views and arguments. Splitting the hour evenly often leaves too little time for Passage 3.',
     commonTrap: 'Spending 22 minutes on Passage 1, leaving only 15 minutes for the dense, multi-layered Passage 3.',
     solution99: 'Strict timer breakdown:\n- Passage 1: Finish in 16–17 minutes (fast skimming & factual questions).\n- Passage 2: Finish in 20 minutes.\n- Passage 3: Dedicate 23–24 minutes for the nuanced inference and writer perspective questions.\nIf a question takes >60 seconds, guess, circle it, and move on immediately.',
     concreteExample: {
