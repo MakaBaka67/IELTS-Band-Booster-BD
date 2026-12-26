@@ -8,6 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-1d3fd0.svg)](LICENSE)
 [![Good first issues](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+![The IELTS Sprint planner in the live demo](docs/screenshot-sprint-planner.png)
+
 > বাংলায় সংক্ষেপে: IELTS Band Booster একটি ফ্রি ও ওপেন-সোর্স অ্যাপ। টার্গেট ব্যান্ডে পৌঁছাতে কোন স্কিলে কতটা বাড়াতে হবে, পরীক্ষার দিন পর্যন্ত প্রতিদিন কী পড়বেন, আর বাংলাভাষীদের সাধারণ ভুলগুলো কীভাবে ঠিক করবেন, সব এক জায়গায়। কোনো অ্যাকাউন্ট লাগে না, আপনার তথ্য আপনার ব্রাউজারেই থাকে।
 
 > Not affiliated with or endorsed by the British Council, IDP or Cambridge University Press & Assessment. IELTS is their registered trademark. All scores shown by this app are estimates for practice.
@@ -20,7 +22,7 @@ Most students preparing for IELTS hit the same problems:
 | --- | --- |
 | "I need overall 7.5. Which skills do I actually have to raise?" | **Band calculator** shows the minimum sum you need and the easiest routes to it, with optional "no skill below X" rules from universities. |
 | "I got 29 out of 40 in Listening. What band is that?" | **Score converter** for Listening, Academic Reading and General Training Reading, plus how many correct answers you need for a band. |
-| "My test is in 3 weeks. What do I study each day?" | **Study planner** builds a day-by-day plan: full mocks spaced out, a review day after each, a dress rehearsal before the test, more time on your weakest skill. Export key days to any calendar (.ics). |
+| "My test is in 3 weeks. What do I study each day?" | **Sprint planner** builds a day-by-day plan in Build, Push and Sharpen phases: full mocks spaced out, a review day after each, a dress rehearsal at your real test times, more time on your weakest skill. Export key days to any calendar (.ics). |
 | "Am I improving?" | **Mock log** turns raw scores into bands, shows the change since your first mock and names the skill to work on next. |
 | "Is my essay any good?" | **Self-check lists** for Writing Task 1, Task 2 and Speaking, written in plain words, plus automatic checks for length, paragraphs, repetition and linking words. |
 | "Why do I keep losing marks on small things?" | **Tips for Bangla speakers:** articles, plurals after numbers, he/she mix-ups, dropped "is/are", v/bh and z/j sounds, each with a fix and a short practice. More languages welcome. |
@@ -30,9 +32,23 @@ Most students preparing for IELTS hit the same problems:
 
 Everything in the toolkit runs on your device. Nothing is uploaded unless you turn on AI feedback or cloud backup.
 
+## The IELTS Sprint (open the app, then the **IELTS Sprint** tab)
+
+Everything a student needs for the last few weeks before the test, on one screen, offline:
+
+| Feature | Where in the app | What it does |
+| --- | --- | --- |
+| **Sprint planner** | IELTS Sprint → Sprint planner | Pick your test date and hours per day (more on weekends if you like). You get a day-by-day table in three phases, **Build** (find weak question types, fix structure), **Push** (daily timed practice) and **Sharpen** (final mock, light review, rest). Full mocks are spaced out, each followed by a review day, and the last mock is a dress rehearsal at your real test times. Export to your calendar. |
+| **Daily habits** | IELTS Sprint → Daily habits | A daily checklist on top of the plan: 15 minutes of recorded Speaking and 15 minutes reading an academic article and keeping 5 phrases, with a streak. |
+| **Targets** | IELTS Sprint → Targets | Overall band = average of the four, rounded. Shows the total you need (29 for overall 7.5), the fastest routes (usually by pushing Listening and Reading) and roughly how many correct answers out of 40 each route needs. |
+| **Review routine and error log** | IELTS Sprint → Review and error log | The 5-step routine for the day after each mock, and an error log by skill, question type, why it was wrong (missed paraphrase, time, spelling, vocabulary...) and the fix. Your top 3 weak question types are added to the next days of the sprint plan. |
+| **Computer test tips** | IELTS Sprint → Computer test tips | Typed answers, about 2 minutes to check Listening, highlight tools in Reading, Task 2 first, word counts of 260 to 280 and 160 to 180, typing speed, and Speaking by video call. |
+| **Weekly practice set** | Sprint planner and error log | A 30 to 40 minute set each week aimed at your weakest skill, changing every week. |
+| **Mock log, score converter, self-checks, tips for Bangla speakers** | IELTS Sprint | Track mock results, turn raw scores into bands, check Writing and Speaking against the four criteria, and fix common mistakes from Bangla. |
+
 ## Features
 
-- **Toolkit tab (offline):** band calculator, raw score converter, study and mock planner with calendar export, mock log, Writing/Speaking self-check, tips for Bangla speakers.
+- **IELTS Sprint tab (offline):** sprint planner, daily habits, targets and band calculator, raw score converter, mock log, review routine and error log, computer test tips, weekly practice set, Writing/Speaking self-check, tips for Bangla speakers.
 - **Sprint Guide tab (offline):** expert tips for all four skills, band 7 Writing templates and model answers, Speaking models and phrase banks, Listening and Reading playbooks, a practice zone with read-aloud drills and quizzes, a 12-day countdown, test-day checklist and IELTS news.
 - **Today's Mission and Roadmap:** a personalised plan from your current and target bands, with a 10-minute fallback mission for busy days.
 - **Writing Lab:** sample prompts, live automatic checks while you type, AI feedback by criterion when a key is set.
@@ -87,7 +103,10 @@ src/
   core/            Dependency-free logic, fully unit-tested (start here to contribute)
     bands.ts         Overall band rounding, sums, routes to a target
     rawScores.ts     Listening/Reading raw score to band
-    planner.ts       Offline day-by-day plan and mock scheduling
+    planner.ts       Offline Build/Push/Sharpen sprint and mock scheduling
+    examGuide.ts     Daily habits, review routine, computer test tips, question types
+    errorLog.ts      Error log and top weak question types
+    practiceSets.ts  Weekly practice set for the weakest skill
     drills.ts        Practice drill library (original content)
     rubrics.ts       Writing/Speaking self-check lists
     textChecks.ts    Automatic checks on an essay

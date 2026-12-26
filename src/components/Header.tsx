@@ -131,7 +131,7 @@ export const Header: React.FC<HeaderProps> = ({
               }`}
             >
               <Calculator className="w-4 h-4" />
-              <span>Toolkit</span>
+              <span>IELTS Sprint</span>
             </button>
 
             <button
@@ -328,7 +328,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             <Calculator className="w-3.5 h-3.5" />
-            <span>Toolkit</span>
+            <span>IELTS Sprint</span>
           </button>
 
           <button

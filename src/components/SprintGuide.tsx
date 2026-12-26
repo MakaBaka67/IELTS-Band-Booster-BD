@@ -1148,7 +1148,7 @@ function TestDaySection() {
 
       <div className={`${card} overflow-x-auto`}>
         <h2 className={`${h2} mb-1`}>A 12-day countdown to test day</h2>
-        <p className={`${note} mb-3`}>Count back 12 days from your test date. For a plan built around your own dates and weakest skill, use the Study planner in the Toolkit.</p>
+        <p className={`${note} mb-3`}>Count back 12 days from your test date. For a plan built around your own test date, hours and weakest skill, use the Sprint planner in the IELTS Sprint tab.</p>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-xs text-slate-500 dark:text-slate-400">

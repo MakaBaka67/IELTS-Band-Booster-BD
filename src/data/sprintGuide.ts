@@ -677,7 +677,7 @@ export const READING_PASSAGE = {
 /* ------------------------------------------------------ test day and news */
 
 export const TWELVE_DAY_PLAN: Array<{ day: string; focus: string; todo: string; mock?: boolean }> = [
-  { day: 'Day 1', focus: 'Find your weak spots', todo: 'Timed Listening and Reading test, one essay, speaking recordings. Log the scores in the Toolkit mock log.' },
+  { day: 'Day 1', focus: 'Find your weak spots', todo: 'Timed Listening and Reading test, one essay, speaking recordings. Log the scores in the mock log in the IELTS Sprint tab.' },
   { day: 'Day 2', focus: 'Listening and Reading method', todo: 'Learn the traps; try the read-aloud listening drills and the True/False/Not Given quiz.' },
   { day: 'Day 3', focus: 'Writing structure', todo: 'Learn the band 7 frames; write two Task 1 overviews and one Task 2 essay.' },
   { day: 'Day 4', focus: 'Writing and Speaking', todo: 'One timed Task 2 and one Task 1, typed. Four Part 2 cue cards with the timer.' },

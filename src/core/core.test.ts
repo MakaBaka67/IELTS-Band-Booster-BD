@@ -2,7 +2,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
+  COMPUTER_TEST_TIPS,
+  DAILY_HABITS,
   DRILLS,
+  REVIEW_ROUTINE,
+  reasonSummary,
+  topWeakSpots,
+  weeklyPracticeSet,
+  type ErrorEntry,
   LANGUAGE_TIPS,
   SKILLS,
   ruleBasedPlan,
@@ -130,7 +137,9 @@ test('plan covers every day up to the test with mocks, reviews and a light last 
   assert.equal(plan.days[0].date, '2027-03-01');
   assert.equal(plan.days[20].type, 'test');
   assert.equal(plan.days[19].type, 'taper');
-  assert.deepEqual(plan.mockDates, ['2027-03-01', '2027-03-10', '2027-03-18']);
+  assert.equal(plan.mockDates.length, 4);
+  assert.equal(plan.mockDates[0], '2027-03-01');
+  assert.equal(plan.mockDates.at(-1), '2027-03-18');
   for (const d of plan.days) {
     if (d.type === 'mock') {
       const next = plan.days[d.dayNumber];
@@ -269,4 +278,67 @@ test('sprint drills: spelling and number read-outs use "double"', () => {
   assert.throws(() => ordinalWord(0));
   assert.equal(wordCount('  one two   three '), 3);
   assert.equal(wordCount(''), 0);
+});
+
+test('a 19-day sprint has Build, Push and Sharpen, 4 mocks and a dress rehearsal at real times', () => {
+  const plan = generatePlan({
+    startDate: '2027-03-01',
+    testDate: '2027-03-20',
+    current: all(6),
+    target: { listening: 8, reading: 7.5, writing: 7, speaking: 7 },
+    minutesPerDay: 180,
+    longDays: [5, 6],
+    minutesOnLongDays: 330,
+    mockCount: 4,
+    testTimes: { speaking: '15:20', written: '17:30' },
+    weakSpots: ['Reading: Matching headings', 'Listening: Map labelling'],
+  });
+  assert.equal(plan.mockDates.length, 4);
+  const phases = new Set(plan.days.map((d) => d.phase));
+  assert.deepEqual([...phases], ['Build', 'Push', 'Sharpen']);
+  const lastMock = plan.days.filter((d) => d.type === 'mock').at(-1)!;
+  assert.ok(lastMock.label.includes('dress rehearsal'));
+  assert.ok(lastMock.label.includes('15:20') && lastMock.label.includes('17:30'));
+  assert.equal(lastMock.phase, 'Sharpen');
+  assert.ok(plan.days.filter((d) => d.type !== 'test').every((d) => d.habits));
+  assert.equal(plan.days.at(-1)!.habits, false);
+  const weakDays = plan.days.filter((d) => d.blocks.some((b) => b.drillId === 'weak-spots'));
+  assert.ok(weakDays.length > 0 && weakDays.every((d) => d.phase !== 'Build'));
+  const friday = plan.days.find((d) => d.type === 'study' && new Date(d.date + 'T00:00:00Z').getUTCDay() === 5)!;
+  assert.equal(friday.blocks.reduce((t, b) => t + b.minutes, 0), 330);
+});
+
+test('habits, review routine and computer test tips are filled in', () => {
+  assert.equal(DAILY_HABITS.reduce((t, h) => t + h.minutes, 0), 30);
+  assert.equal(REVIEW_ROUTINE.length, 5);
+  for (const s of SKILLS) assert.ok(COMPUTER_TEST_TIPS.some((t) => t.skill === s));
+});
+
+test('error log ranks weak question types with recent errors counting more', () => {
+  const e = (date: string, skill: 'reading' | 'listening', questionType: string, reason: ErrorEntry['reason']): ErrorEntry =>
+    ({ id: Math.random().toString(), date, source: 'Mock', skill, questionType, reason, fix: '' });
+  const entries = [
+    e('2027-03-01', 'reading', 'Matching headings', 'Missed the paraphrase'),
+    e('2027-03-01', 'reading', 'Matching headings', 'Missed the paraphrase'),
+    e('2027-03-01', 'listening', 'Multiple choice', 'Misread the question'),
+    e('2027-03-06', 'reading', 'True / False / Not Given', 'Missed the paraphrase'),
+    e('2027-03-12', 'listening', 'Map or plan labelling', 'Spelling or plural'),
+    e('2027-03-12', 'listening', 'Map or plan labelling', 'Ran out of time'),
+  ];
+  const top = topWeakSpots(entries, 3);
+  assert.equal(top.length, 3);
+  assert.equal(top[0].questionType, 'Map or plan labelling');
+  assert.equal(top[1].questionType, 'Matching headings');
+  assert.equal(top[1].mainReason, 'Missed the paraphrase');
+  assert.equal(reasonSummary(entries)[0].reason, 'Missed the paraphrase');
+  assert.deepEqual(topWeakSpots([]), []);
+});
+
+test('weekly practice set targets the weakest skill and fits the time', () => {
+  const set = weeklyPracticeSet({ listening: 7, reading: 7, writing: 5.5, speaking: 6.5 }, all(7), 40);
+  assert.equal(set.skill, 'writing');
+  assert.ok(set.minutes <= 40 && set.minutes >= 20);
+  assert.ok(set.drills.every((d) => d.skill === 'writing'));
+  const next = weeklyPracticeSet({ listening: 7, reading: 7, writing: 5.5, speaking: 6.5 }, all(7), 40, 1);
+  assert.notDeepEqual(next.drills.map((d) => d.id), set.drills.map((d) => d.id));
 });
