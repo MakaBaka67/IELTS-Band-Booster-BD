@@ -17,11 +17,12 @@ import {
   CheckCircle2,
   User as UserIcon,
   Calculator,
+  BookOpen,
 } from 'lucide-react';
 
 interface HeaderProps {
-  activeTab: 'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit';
-  setActiveTab: (tab: 'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit') => void;
+  activeTab: 'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit' | 'sprint';
+  setActiveTab: (tab: 'today' | 'roadmap' | 'daily' | 'writing' | 'speaking' | 'ai-guide' | 'toolkit' | 'sprint') => void;
   onOpenOnboarding: () => void;
   onOpenDailyDrop: () => void;
   hasPlan: boolean;
@@ -131,6 +132,18 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Calculator className="w-4 h-4" />
               <span>Toolkit</span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('sprint')}
+              className={`flex items-center gap-1.5 pb-1 transition-colors cursor-pointer whitespace-nowrap ${
+                activeTab === 'sprint'
+                  ? 'text-teal-800 dark:text-teal-300 border-b-2 border-teal-600 dark:border-teal-400 font-bold'
+                  : 'hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Sprint Guide</span>
             </button>
           </nav>
 
@@ -316,6 +329,18 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Calculator className="w-3.5 h-3.5" />
             <span>Toolkit</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('sprint')}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded whitespace-nowrap ${
+              activeTab === 'sprint'
+                ? 'text-teal-800 dark:text-teal-300 font-bold bg-teal-50 dark:bg-slate-800'
+                : 'text-slate-600 dark:text-slate-400'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Guide</span>
           </button>
         </div>
       </header>

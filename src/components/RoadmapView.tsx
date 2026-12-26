@@ -235,7 +235,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         onOpenSpeaking={onOpenSpeaking}
       />
 
-      {/* 99% Proven IELTS Expert Strategies & Trap Elimination Playbook */}
+      {/* IELTS Expert Strategies & Trap Elimination Playbook */}
       <ExpertStrategiesSection />
 
       {/* Phase-by-Phase Roadmap */}

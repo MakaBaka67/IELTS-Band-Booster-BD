@@ -26,6 +26,12 @@ import {
   scoreRubric,
   sumBands,
   weakestSkill,
+  checkAnswer,
+  digitsOut,
+  normaliseDate,
+  ordinalWord,
+  spellOut,
+  wordCount,
   type SkillBands,
 } from './index.ts';
 
@@ -230,4 +236,37 @@ test('rule-based fallbacks return the shapes the app expects', () => {
   assert.ok(evaluation.estimatedOverallBand <= 5.5);
   assert.ok(evaluation.priorityNextSteps.length > 0);
   assert.ok(ruleBasedWeaknessAnalysis().severityMatrix.length > 0);
+});
+
+test('sprint drills: dates accept common formats but need correct month spelling', () => {
+  assert.equal(normaliseDate('23 March'), '23 March');
+  assert.equal(normaliseDate('23rd march'), '23 March');
+  assert.equal(normaliseDate('March 23'), '23 March');
+  assert.equal(normaliseDate('the 14th of January'), '14 January');
+  assert.equal(normaliseDate('14 Janury'), null);
+  assert.equal(normaliseDate('40 May'), null);
+});
+
+test('sprint drills: answer checks forgive spaces and capitals, not spelling', () => {
+  assert.equal(checkAnswer('text', '  Fairbrook ', 'fairbrook'), true);
+  assert.equal(checkAnswer('text', 'Fairbrok', 'fairbrook'), false);
+  assert.equal(checkAnswer('text', 'tax  reductions', 'tax reductions'), true);
+  assert.equal(checkAnswer('text', 'tax reduction', 'tax reductions'), false);
+  assert.equal(checkAnswer('digits', '07944 261385', '07944261385'), true);
+  assert.equal(checkAnswer('price', '£12.50', '12.5'), true);
+  assert.equal(checkAnswer('price', '12.05', '12.5'), false);
+  assert.equal(checkAnswer('date', '14th January', '14 January'), true);
+  assert.equal(checkAnswer('number', '30', '13'), false);
+  assert.equal(checkAnswer('text', '', ''), false);
+});
+
+test('sprint drills: spelling and number read-outs use "double"', () => {
+  assert.equal(spellOut('Fairbrook'), 'F, A, I, R, B, R, double O, K');
+  assert.equal(digitsOut('07944'), 'oh seven nine double four');
+  assert.equal(ordinalWord(1), 'first');
+  assert.equal(ordinalWord(23), 'twenty-third');
+  assert.equal(ordinalWord(31), 'thirty-first');
+  assert.throws(() => ordinalWord(0));
+  assert.equal(wordCount('  one two   three '), 3);
+  assert.equal(wordCount(''), 0);
 });

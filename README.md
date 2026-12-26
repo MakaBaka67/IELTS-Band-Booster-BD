@@ -5,7 +5,7 @@
 **[Try the live demo](https://ar-amitabh.github.io/IELTS-Band-Booster-BD/)** · no sign-up · works offline · free forever
 
 [![CI](https://github.com/ar-amitabh/IELTS-Band-Booster-BD/actions/workflows/ci.yml/badge.svg)](https://github.com/ar-amitabh/IELTS-Band-Booster-BD/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1d3fd0.svg)](LICENSE)
 [![Good first issues](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 > বাংলায় সংক্ষেপে: IELTS Band Booster একটি ফ্রি ও ওপেন-সোর্স অ্যাপ। টার্গেট ব্যান্ডে পৌঁছাতে কোন স্কিলে কতটা বাড়াতে হবে, পরীক্ষার দিন পর্যন্ত প্রতিদিন কী পড়বেন, আর বাংলাভাষীদের সাধারণ ভুলগুলো কীভাবে ঠিক করবেন, সব এক জায়গায়। কোনো অ্যাকাউন্ট লাগে না, আপনার তথ্য আপনার ব্রাউজারেই থাকে।
@@ -24,6 +24,8 @@ Most students preparing for IELTS hit the same problems:
 | "Am I improving?" | **Mock log** turns raw scores into bands, shows the change since your first mock and names the skill to work on next. |
 | "Is my essay any good?" | **Self-check lists** for Writing Task 1, Task 2 and Speaking, written in plain words, plus automatic checks for length, paragraphs, repetition and linking words. |
 | "Why do I keep losing marks on small things?" | **Tips for Bangla speakers:** articles, plurals after numbers, he/she mix-ups, dropped "is/are", v/bh and z/j sounds, each with a fix and a short practice. More languages welcome. |
+| "I need the best tips and templates in one place." | **Sprint Guide:** 60 tips from British Council, IDP and examiner advice, band 7 Writing frames with annotated model answers, Speaking phrase banks and models, traps for each skill, a 12-day countdown, a test-day checklist and what's new in IELTS. |
+| "I want quick practice with instant answers." | **Practice zone:** test-timed Speaking and Writing timer with fresh questions, read-aloud Listening drills (numbers, phone numbers, spelled names, dates, prices, a Part 1 form), a Reading passage, a True/False/Not Given quiz and spot-the-mistake. |
 | "I need feedback but cannot afford a tutor." | **Optional AI feedback** with your own Gemini key: personalised plans, daily schedules and essay feedback. Without a key, honest rule-based fallbacks are used. |
 
 Everything in the toolkit runs on your device. Nothing is uploaded unless you turn on AI feedback or cloud backup.
@@ -31,12 +33,13 @@ Everything in the toolkit runs on your device. Nothing is uploaded unless you tu
 ## Features
 
 - **Toolkit tab (offline):** band calculator, raw score converter, study and mock planner with calendar export, mock log, Writing/Speaking self-check, tips for Bangla speakers.
+- **Sprint Guide tab (offline):** expert tips for all four skills, band 7 Writing templates and model answers, Speaking models and phrase banks, Listening and Reading playbooks, a practice zone with read-aloud drills and quizzes, a 12-day countdown, test-day checklist and IELTS news.
 - **Today's Mission and Roadmap:** a personalised plan from your current and target bands, with a 10-minute fallback mission for busy days.
 - **Writing Lab:** sample prompts, live automatic checks while you type, AI feedback by criterion when a key is set.
 - **Speaking Lab:** timed long-turn practice with follow-up questions.
 - **Weakness tracker, streaks and daily practice drops** to keep a habit going.
 - **Optional cloud backup** with your own Firebase project.
-- Dark mode, works on phones.
+- Cobalt and coral theme from IELTS Sprint, dark mode, works on phones.
 
 ## Quick start
 

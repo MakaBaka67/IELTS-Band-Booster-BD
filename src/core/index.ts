@@ -10,3 +10,4 @@ export * from './textChecks.ts';
 export * from './mockLog.ts';
 export * from './fallbacks.ts';
 export * from './languageTips.ts';
+export * from './sprint.ts';
