@@ -257,7 +257,7 @@ export default function App() {
                 onClick={() => setActiveTab('toolkit')}
                 className="w-full sm:w-auto px-8 py-3.5 border border-slate-300 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-900 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-xl transition-all cursor-pointer"
               >
-                Open the free toolkit
+                Plan my IELTS sprint (free, offline)
               </button>
             </div>
           </div>

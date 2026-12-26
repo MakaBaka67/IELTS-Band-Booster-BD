@@ -7,6 +7,7 @@ All notable changes are listed here. Versions follow [semantic versioning](https
 First open-source release.
 
 ### Added
+- **IELTS Sprint**: sprint planner with Build, Push and Sharpen phases, longer weekend days and a dress rehearsal at your real test times; daily habits checklist with a streak; review routine and error log whose top 3 weak question types feed the plan; computer-delivered test tips; weekly practice set for the weakest skill.
 - Offline **Toolkit**: band calculator with routes to a target overall band, Listening/Reading raw score converter, day-by-day study and mock planner with calendar (.ics) export, mock test log, Writing Task 1/Task 2 and Speaking self-checks.
 - **Tips for Bangla speakers**: eleven common mistakes with fixes and short practices.
 - Live automatic checks in the Writing Lab (length, paragraphs, repetition, linking words, contractions).

@@ -2,11 +2,15 @@
  * Offline study-plan generator.
  *
  * Give it today's date, the test date, current and target bands and the
- * minutes you can study each day. It returns a day-by-day plan with:
- *  - full mock tests spaced out, the last one a dress rehearsal a few days before the test
- *  - a review day after each mock
- *  - study blocks weighted towards the skills with the biggest gap
- *  - a light day before the test
+ * minutes you can study each day. It returns a day-by-day sprint with:
+ *  - three phases: Build (find weak question types, fix structure), Push
+ *    (daily timed practice) and Sharpen (last mock, light review, rest)
+ *  - full mock tests spaced out, the last one a dress rehearsal at your real
+ *    test times a few days before the test
+ *  - a review day after each mock, following the review routine
+ *  - study blocks weighted towards the skills with the biggest gap, plus
+ *    your weakest question types from the error log
+ *  - a light day before the test and daily habits on top
  *
  * Deterministic and dependency-free, so it works without any AI key or network.
  */
@@ -28,6 +32,14 @@ export interface PlannerInput {
   restWeekdays?: number[];
   /** Override the number of full mocks. */
   mockCount?: number;
+  /** Weekdays with more time, e.g. the weekend (0 = Sunday ... 6 = Saturday). */
+  longDays?: number[];
+  /** Minutes available on those longer days. */
+  minutesOnLongDays?: number;
+  /** Real start times on test day, e.g. "15:20" and "17:30", used for the dress rehearsal. */
+  testTimes?: { speaking?: string; written?: string };
+  /** Weakest question types from the error log, e.g. "Reading: Matching headings". */
+  weakSpots?: string[];
 }
 
 export type DayType = 'study' | 'mock' | 'review' | 'rest' | 'taper' | 'test';
@@ -45,9 +57,28 @@ export interface PlanDay {
   dayNumber: number;
   daysToTest: number;
   type: DayType;
+  /** Build, Push or Sharpen. */
+  phase: SprintPhase;
   label: string;
   blocks: PlanBlock[];
+  /** True when the daily habits (about 30 minutes) apply on top of the blocks. */
+  habits: boolean;
 }
+
+export type SprintPhase = 'Build' | 'Push' | 'Sharpen';
+
+/** Which phase a day falls in, from its index and the number of days before the test. */
+export function sprintPhase(index: number, daysBeforeTest: number): SprintPhase {
+  const daysLeft = daysBeforeTest - index;
+  if (daysLeft <= Math.max(2, Math.round(daysBeforeTest * 0.2))) return 'Sharpen';
+  return index / Math.max(1, daysBeforeTest) < 0.37 ? 'Build' : 'Push';
+}
+
+const PHASE_JOBS: Record<SprintPhase, string> = {
+  Build: 'find your weak question types and fix structure',
+  Push: 'daily timed practice',
+  Sharpen: 'final mock, light review, rest',
+};
 
 export interface GeneratedPlan {
   days: PlanDay[];
@@ -159,6 +190,11 @@ function studyBlocks(
   return blocks;
 }
 
+function skillFromLabel(label: string): Skill | undefined {
+  const lower = label.toLowerCase();
+  return SKILLS.find((s) => lower.startsWith(s));
+}
+
 export function generatePlan(input: PlannerInput): GeneratedPlan {
   const warnings: string[] = [];
   const currentOverall = overallBand(input.current);
@@ -174,6 +210,15 @@ export function generatePlan(input: PlannerInput): GeneratedPlan {
   }
 
   const minutes = Math.max(15, Math.min(600, Math.round(input.minutesPerDay || 0)));
+  const longMinutes = Math.max(15, Math.min(600, Math.round(input.minutesOnLongDays || minutes)));
+  const longDays = new Set(input.longDays ?? []);
+  const weakSpots = (input.weakSpots ?? []).filter(Boolean).slice(0, 3);
+  const speakingTime = input.testTimes?.speaking?.trim();
+  const writtenTime = input.testTimes?.written?.trim();
+  const rehearsalTimes =
+    speakingTime || writtenTime
+      ? ` (${[speakingTime ? `Speaking at ${speakingTime}` : '', writtenTime ? `Listening, Reading and Writing from ${writtenTime}` : ''].filter(Boolean).join(', then ')})`
+      : '';
   if ((input.minutesPerDay || 0) < 30) {
     warnings.push('Less than 30 minutes a day keeps your skills ticking over, but big band jumps usually need more.');
   }
@@ -197,10 +242,12 @@ export function generatePlan(input: PlannerInput): GeneratedPlan {
   for (let i = 0; i <= daysBeforeTest; i++) {
     const date = addDays(input.startDate, i);
     const daysToTest = daysBeforeTest - i;
-    const base = { date, dayNumber: i + 1, daysToTest };
+    const phase = sprintPhase(i, daysBeforeTest);
+    const base = { date, dayNumber: i + 1, daysToTest, phase, habits: daysToTest > 0 };
+    const dayMinutes = longDays.has(weekday(date)) ? longMinutes : minutes;
 
     if (daysToTest === 0) {
-      days.push({ ...base, type: 'test', label: 'Test day', blocks: [] });
+      days.push({ ...base, type: 'test', label: 'Test day: short Speaking warm-up, arrive early', blocks: [] });
       continue;
     }
     if (mockIndexes.has(i)) {
@@ -209,7 +256,12 @@ export function generatePlan(input: PlannerInput): GeneratedPlan {
       days.push({
         ...base,
         type: 'mock',
-        label: isLast && mockNumber > 1 ? `Mock ${mockNumber}: dress rehearsal at your real test times` : `Mock ${mockNumber}: full timed test`,
+        label:
+          isLast && mockNumber > 1
+            ? `Mock ${mockNumber}: dress rehearsal at your real test times${rehearsalTimes}`
+            : mockNumber === 1
+              ? `Mock ${mockNumber}: full timed test to find your real starting point`
+              : `Mock ${mockNumber}: full timed test, typed answers`,
         blocks: MOCK_BLOCKS.map((b) => ({ ...b, drillId: 'mock', title: `${SKILL_LABELS[b.skill]} under test conditions` })),
       });
       continue;
@@ -218,8 +270,8 @@ export function generatePlan(input: PlannerInput): GeneratedPlan {
       days.push({
         ...base,
         type: 'taper',
-        label: 'Light day before the test',
-        blocks: [{ skill: 'speaking', minutes: 30, drillId: 'taper', title: 'Read your mistake bank, one speaking warm-up, sleep early' }],
+        label: 'Light day and rest before the test',
+        blocks: [{ skill: 'speaking', minutes: 30, drillId: 'taper', title: 'One Listening section, one Reading passage, 20 min Speaking; pack your ID; sleep early' }],
       });
       continue;
     }
@@ -228,17 +280,25 @@ export function generatePlan(input: PlannerInput): GeneratedPlan {
         ...base,
         type: 'review',
         label: 'Review yesterday\'s mock',
-        blocks: [{ skill: topGap, minutes, drillId: 'review', title: 'Mark the mock, log every error by type, redo the questions you got wrong' }],
+        blocks: [{ skill: topGap, minutes: dayMinutes, drillId: 'review', title: 'Follow the 5-step review routine and log every error by question type and reason' }],
       });
       continue;
     }
     if (rest.has(weekday(date))) {
-      days.push({ ...base, type: 'rest', label: 'Rest day', blocks: [] });
+      days.push({ ...base, type: 'rest', label: 'Rest day', blocks: [], habits: true });
       continue;
     }
-    const progress = i / Math.max(1, daysBeforeTest);
-    const phase = progress < 0.3 ? 'Build' : progress < 0.8 ? 'Sharpen' : 'Exam mode';
-    days.push({ ...base, type: 'study', label: phase, blocks: studyBlocks(minutes, share, done, cursor) });
+    const blocks: PlanBlock[] = [];
+    let left = dayMinutes;
+    if (weakSpots.length > 0 && phase !== 'Build' && dayMinutes >= 45) {
+      const m = Math.min(30, roundTo5(dayMinutes / 3));
+      const skill = skillFromLabel(weakSpots[0]) ?? topGap;
+      blocks.push({ skill, minutes: m, drillId: 'weak-spots', title: `Drill your weakest question types: ${weakSpots.join('; ')}` });
+      done[skill] += m;
+      left -= m;
+    }
+    blocks.push(...studyBlocks(left, share, done, cursor));
+    days.push({ ...base, type: 'study', label: `${phase}: ${PHASE_JOBS[phase]}`, blocks });
   }
 
   if (mockCount === 0 && daysBeforeTest > 0) {
