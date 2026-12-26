@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account document containing IELTS study profile, weakness telemetry, active plan, and streak data.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The Firebase Authentication UID of the student."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name of the student."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Avatar URL of the student."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last cloud synchronization."
+        },
+        "profile": {
+          "type": "object",
+          "description": "Target bands, exam dates, and baseline diagnostic levels."
+        },
+        "plan": {
+          "type": "object",
+          "description": "Active personalized study plan roadmap."
+        },
+        "taskStates": {
+          "type": "object",
+          "description": "Persistent task completion states across all scheduled days."
+        },
+        "weaknessState": {
+          "type": "object",
+          "description": "Tracked cognitive weaknesses and recurring examination error records."
+        },
+        "streakData": {
+          "type": "object",
+          "description": "Streak counts, freezes, and XP rewards."
+        }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Private user profile, plans, task progression, and diagnosed weaknesses."
+    }
+  }
+}

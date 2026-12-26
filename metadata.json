@@ -1,0 +1,8 @@
+{
+  "name": "IELTS Band Booster - free open-source IELTS planner and toolkit",
+  "description": "Open-source IELTS preparation: band calculator, raw score converter, offline study and mock planner, mock log, writing and speaking self-checks, plus optional Gemini-powered feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
