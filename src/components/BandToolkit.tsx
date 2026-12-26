@@ -762,7 +762,7 @@ function ErrorLog({ profile }: { profile: StudentProfile | null }) {
 
         {top.length > 0 && (
           <div className="p-4 rounded-xl bg-teal-50 dark:bg-slate-800 border border-teal-200 dark:border-teal-800 text-xs text-teal-950 dark:text-teal-100 space-y-2">
-            <div className="font-bold text-sm">Your top {top.length} weak question types</div>
+            <div className="font-bold text-sm">Your weakest question types right now</div>
             <ol className="list-decimal pl-5 space-y-1.5">
               {top.map((w) => (
                 <li key={`${w.skill}-${w.questionType}`}>

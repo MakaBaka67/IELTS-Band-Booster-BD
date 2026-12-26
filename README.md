@@ -8,6 +8,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![Good first issues](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
+![The IELTS Sprint planner in the live demo](docs/screenshot-sprint-planner.png)
+
 > বাংলায় সংক্ষেপে: IELTS Band Booster একটি ফ্রি ও ওপেন-সোর্স অ্যাপ। টার্গেট ব্যান্ডে পৌঁছাতে কোন স্কিলে কতটা বাড়াতে হবে, পরীক্ষার দিন পর্যন্ত প্রতিদিন কী পড়বেন, আর বাংলাভাষীদের সাধারণ ভুলগুলো কীভাবে ঠিক করবেন, সব এক জায়গায়। কোনো অ্যাকাউন্ট লাগে না, আপনার তথ্য আপনার ব্রাউজারেই থাকে।
 
 > Not affiliated with or endorsed by the British Council, IDP or Cambridge University Press & Assessment. IELTS is their registered trademark. All scores shown by this app are estimates for practice.
