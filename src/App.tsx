@@ -57,8 +57,10 @@ export default function App() {
       if (savedPlan) {
         setPlan(JSON.parse(savedPlan));
       } else if (!savedProfile) {
-        // Open onboarding on initial first visit if no plan
-        setIsOnboardingOpen(true);
+        // First visit: the live demo opens straight on the IELTS Sprint;
+        // a full install opens the onboarding questions.
+        if (IS_STATIC_DEMO) setActiveTab('toolkit');
+        else setIsOnboardingOpen(true);
       }
 
       // Check if daily drop was claimed today

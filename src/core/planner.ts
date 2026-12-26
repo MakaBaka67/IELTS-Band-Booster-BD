@@ -102,8 +102,9 @@ export const MOCK_BLOCKS: Array<{ skill: Skill; minutes: number }> = [
 export function defaultMockCount(daysBeforeTest: number): number {
   if (daysBeforeTest < 4) return 0;
   if (daysBeforeTest < 8) return 1;
-  if (daysBeforeTest < 15) return 2;
-  if (daysBeforeTest < 29) return 3;
+  if (daysBeforeTest < 12) return 2;
+  if (daysBeforeTest < 17) return 3;
+  // From about two and a half weeks: 4 full mocks, as in a classic IELTS sprint.
   if (daysBeforeTest < 57) return 4;
   return Math.min(8, Math.floor(daysBeforeTest / 10));
 }
