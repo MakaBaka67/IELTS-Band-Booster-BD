@@ -185,6 +185,43 @@ test('rubric self-check is conservative and names a focus', () => {
   assert.ok(most.roughBand <= 7.5);
 });
 
+test('writing self-check awards band 6 at exactly half and rounds the mean down', () => {
+  for (const [rubric, task] of [['writing-task1', 'ta'], ['writing-task2', 'tr']] as const) {
+    const ticks: Record<string, boolean> = {};
+    for (const id of [task, 'cc', 'lr', 'gra']) {
+      ticks[`${id}:0`] = true;
+      ticks[`${id}:2`] = true;
+    }
+    // The task criterion has five boxes, so check both sides of halfway.
+    const below = scoreRubric(rubric, ticks);
+    assert.deepEqual(below.criteria.map(c => [c.ticked, c.total, c.roughBand]), [
+      [2, 5, 5.5], [2, 4, 6], [2, 4, 6], [2, 4, 6],
+    ]);
+    assert.equal(below.focus.id, task);
+    assert.equal(below.roughBand, 5.5);
+    ticks[`${task}:4`] = true;
+    const above = scoreRubric(rubric, ticks);
+    assert.equal(above.criteria[0].roughBand, 6);
+    assert.equal(above.roughBand, 6);
+  }
+});
+
+test('speaking self-check counts fluency and pronunciation and finds the weakest share', () => {
+  const ticks = {
+    'fc:0': true, 'fc:3': true, 'lr:0': true, 'lr:1': true,
+    'gra:2': true, 'p:1': true, 'p:2': true,
+  };
+  const result = scoreRubric('speaking', ticks);
+  assert.deepEqual(result.criteria.map(c => [c.id, c.roughBand, c.missing.length]), [
+    ['fc', 6, 2], ['lr', 6, 2], ['gra', 5, 2], ['p', 6, 2],
+  ]);
+  assert.equal(result.focus.id, 'gra');
+  assert.equal(result.roughBand, 5.5);
+  const improved = scoreRubric('speaking', { ...ticks, 'gra:0': true });
+  assert.equal(improved.criteria[2].roughBand, 6.5);
+  assert.equal(improved.roughBand, 6);
+});
+
 test('writing checks flag length, repetition and contractions', () => {
   const short = analyzeWriting("Technology is important. Technology helps people. Technology technology technology. Don't forget it.", 'task2');
   assert.ok(short.words < 250);
